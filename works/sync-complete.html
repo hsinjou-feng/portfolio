@@ -441,6 +441,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .mm-svg { display: block; width: 100%; height: auto; min-width: 0; }
 .mm-svg .mm-font { font-family: var(--font); }
 .sp-map .sp-hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.kn-survey { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.kn-survey h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.kn-survey .d { margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.kn-qs { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.kn-qs li { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.kn-qs .n { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--bg); font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.kn-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; }
+.kn-scale .lb { margin-right: 4px; font-weight: 600; color: var(--muted); }
+.kn-scale .opt { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+.kn-scale .opt b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 12px; color: var(--muted); }
 .sp-map figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sp-zoom { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--bg); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
 .sp-zoom:hover { background: var(--ink); color: var(--surface); }
@@ -826,15 +836,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <text x="436.0" y="380.0" style="fill:#8A93A3" class="mm-font kn-l" text-anchor="start" data-en="Insurance asset details" data-zh="保險資產明細">保險資產明細</text>
 <text x="373.0" y="392.0" style="fill:#8A93A3" class="mm-font kn-l" text-anchor="start" data-en="Budget" data-zh="預算">預算</text>
 <text x="279.0" y="486.0" style="fill:#8A93A3" class="mm-font kn-l" text-anchor="start" data-en="Financial product info" data-zh="金融商品資訊">金融商品資訊</text>
-<circle cx="112" cy="766" r="7" fill="#2F4BFF" fill-opacity=".16" stroke="#2F4BFF"/>
-<text x="128.0" y="771.0" class="mm-font kn-lg" text-anchor="start" data-en="Performance features" data-zh="期望型功能">期望型功能</text>
-<circle cx="294" cy="766" r="7" fill="#9AA5C2" fill-opacity=".28" stroke="#9AA5C2"/>
-<text x="310.0" y="771.0" class="mm-font kn-lg" text-anchor="start" data-en="Attractive features" data-zh="魅力型功能">魅力型功能</text>
-<circle cx="474" cy="766" r="7" fill="#C0C6D0" fill-opacity=".5" stroke="#C0C6D0"/>
-<text x="490.0" y="771.0" class="mm-font kn-lg" text-anchor="start" data-en="Indifferent features" data-zh="無差異型功能">無差異型功能</text>
-<circle cx="694" cy="766" r="4" fill="none" stroke="#667085"/><circle cx="716" cy="766" r="9" fill="none" stroke="#667085"/><circle cx="748" cy="766" r="14" fill="none" stroke="#667085"/>
-<text x="772.0" y="771.0" class="mm-font kn-lg" text-anchor="start" data-en="Larger circle = higher feature usage" data-zh="圓圈越大，功能使用率越高">圓圈越大，功能使用率越高</text>
+<circle cx="112" cy="766" r="4" fill="none" stroke="#667085"/><circle cx="134" cy="766" r="9" fill="none" stroke="#667085"/><circle cx="166" cy="766" r="14" fill="none" stroke="#667085"/>
+<text x="190.0" y="771.0" class="mm-font kn-lg" text-anchor="start" data-en="Larger circle = higher feature usage" data-zh="圓圈越大，功能使用率越高">圓圈越大，功能使用率越高</text>
 </svg></div>
+        <div class="kn-survey">
+          <h4 data-en="Survey question template" data-zh="問卷題目範本">問卷題目範本</h4>
+          <p class="d" data-en="Each feature gets two questions, both answered on a five-point scale. The pair of answers determines the feature&#39;s KANO type." data-zh="每個功能各問兩題，皆以五點量表作答，再交叉比對兩題的答案，判定功能的 KANO 類型。">每個功能各問兩題，皆以五點量表作答，再交叉比對兩題的答案，判定功能的 KANO 類型。</p>
+          <ol class="kn-qs">
+            <li><span class="n" data-en="Functional" data-zh="正向題">正向題</span><span data-en="How do you feel if the product has this feature?" data-zh="產品具備這個功能時，你覺得如何？">產品具備這個功能時，你覺得如何？</span></li>
+            <li><span class="n" data-en="Dysfunctional" data-zh="反向題">反向題</span><span data-en="How do you feel if the product does not have this feature?" data-zh="產品沒有這個功能時，你覺得如何？">產品沒有這個功能時，你覺得如何？</span></li>
+          </ol>
+          <div class="kn-scale"><span class="lb" data-en="Answer options" data-zh="作答選項">作答選項</span><span class="opt"><b>1</b><span data-en="Like" data-zh="喜歡">喜歡</span></span><span class="opt"><b>2</b><span data-en="Expect it" data-zh="應該的">應該的</span></span><span class="opt"><b>3</b><span data-en="Neutral" data-zh="無所謂">無所謂</span></span><span class="opt"><b>4</b><span data-en="Can tolerate" data-zh="能忍受">能忍受</span></span><span class="opt"><b>5</b><span data-en="Dislike" data-zh="不喜歡">不喜歡</span></span></div>
+        </div>
       </figure>
     </div>
   </div>
