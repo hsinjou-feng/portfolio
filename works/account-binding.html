@@ -766,7 +766,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
       <figure class="sp-map">
         <figcaption><span data-en="Existing account-linking flow" data-zh="既有帳戶綁定流程">既有帳戶綁定流程</span><button class="sp-zoom" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-en="Zoom in" data-zh="放大查看">放大查看</span></button></figcaption>
-        <div class="sp-map-scroll"><svg viewBox="0 0 1200 735" class="mm-svg" role="img" aria-label="Account linking journey with drop-off rates: 5.05% from sign-up to start linking, 58.95% on the login page, 57.6% from start sync to synced, and 44% failing first sync on wrong credentials" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <div class="sp-map-scroll"><svg viewBox="0 0 1200 812" class="mm-svg" role="img" aria-label="Account linking journey with cumulative conversion from sign-up: 94.05% start linking, 90.45% pick an account type, 88.76% pick an institution, 81.45% pick a sync method, 61.05% tap Start Sync, 42.30% sync at least one account; 44% of sync failures are wrong login details" xmlns="http://www.w3.org/2000/svg" style="display:block">
 <defs><style>
 .mm-font{font-family:var(--font),'Noto Sans TC',sans-serif}
 .jb-st{font-size:18px;font-weight:700;fill:#101828}
@@ -775,6 +775,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .jb-s{font-size:15px;font-weight:500;fill:#667085}
 .jb-dl{font-size:14px;font-weight:500;fill:#667085}
 .jb-dv{font-size:20px;font-weight:700;fill:#2F4BFF}
+.jb-dn{font-size:14px;font-weight:700;fill:#101828}
+.jb-dd{font-size:13px;font-weight:500;fill:#98A2B3}
+.jb-dd.hi{font-weight:700;fill:#D92D20}
 </style>
 <filter id="jbsh" x="-10%" y="-5%" width="120%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101828" flood-opacity=".16"/></filter>
 <clipPath id="jbc0"><rect x="0" y="190" width="180" height="395" rx="16"/></clipPath>
@@ -817,14 +820,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <text x="1020" y="132" class="mm-font jb-h" text-anchor="start" data-en="account data" data-zh="金融帳戶資料">金融帳戶資料</text>
 <g filter="url(#jbsh)"><image href="../assets/ab-syncing.webp" x="1020" y="190" width="180" height="395" preserveAspectRatio="xMidYMin meet" clip-path="url(#jbc5)"/></g>
 <rect x="0" y="603" width="1200" height="1" fill="#E4E7EC"/>
-<text x="0" y="634" class="mm-font jb-dl" text-anchor="start" data-en="Sign-up completed → Start linking" data-zh="完成註冊 → 開始綁定">完成註冊 → 開始綁定</text>
-<text x="0" y="662" class="mm-font jb-dv" text-anchor="start" data-en="5.05% drop-off" data-zh="流失 5.05%">流失 5.05%</text>
-<text x="816" y="634" class="mm-font jb-dl" text-anchor="start" data-en="Page reached → Start Sync" data-zh="抵達頁面 → 開始同步">抵達頁面 → 開始同步</text>
-<text x="816" y="662" class="mm-font jb-dv" text-anchor="start" data-en="58.95% drop-off" data-zh="流失 58.95%">流失 58.95%</text>
-<text x="1020" y="634" class="mm-font jb-dl" text-anchor="start" data-en="Start Sync → synced" data-zh="開始同步 → 同步成功">開始同步 → 同步成功</text>
-<text x="1020" y="662" class="mm-font jb-dv" text-anchor="start" data-en="57.6% drop-off" data-zh="流失 57.6%">流失 57.6%</text>
-<text x="1020" y="698" class="mm-font jb-dl" text-anchor="start" data-en="Wrong login on first sync" data-zh="首次同步因帳密錯誤失敗">首次同步因帳密錯誤失敗</text>
-<text x="1020" y="726" class="mm-font jb-dv" text-anchor="start" data-en="44%" data-zh="44%">44%</text>
+<text x="0" y="636" class="mm-font jb-dn" text-anchor="start" data-en="Cumulative conversion (sign-up completed = 100%)" data-zh="累計轉換率（以完成註冊為 100%）">累計轉換率（以完成註冊為 100%）</text>
+<text x="0" y="676" class="mm-font jb-dl" text-anchor="start" data-en="Started linking" data-zh="開始綁定">開始綁定</text>
+<text x="0" y="705" class="mm-font jb-dv" text-anchor="start" data-en="94.05%" data-zh="94.05%">94.05%</text>
+<text x="0" y="729" class="mm-font jb-dd" text-anchor="start" data-en="▼ 5.95 pts" data-zh="▼ 5.95 個百分點">▼ 5.95 個百分點</text>
+<text x="204" y="676" class="mm-font jb-dl" text-anchor="start" data-en="Picked account type" data-zh="選擇任一帳戶類型">選擇任一帳戶類型</text>
+<text x="204" y="705" class="mm-font jb-dv" text-anchor="start" data-en="90.45%" data-zh="90.45%">90.45%</text>
+<text x="204" y="729" class="mm-font jb-dd" text-anchor="start" data-en="▼ 3.60 pts" data-zh="▼ 3.60 個百分點">▼ 3.60 個百分點</text>
+<text x="408" y="676" class="mm-font jb-dl" text-anchor="start" data-en="Picked institution" data-zh="選擇任一金融機構">選擇任一金融機構</text>
+<text x="408" y="705" class="mm-font jb-dv" text-anchor="start" data-en="88.76%" data-zh="88.76%">88.76%</text>
+<text x="408" y="729" class="mm-font jb-dd" text-anchor="start" data-en="▼ 1.69 pts" data-zh="▼ 1.69 個百分點">▼ 1.69 個百分點</text>
+<text x="612" y="676" class="mm-font jb-dl" text-anchor="start" data-en="Picked sync method" data-zh="選擇任一同步方式">選擇任一同步方式</text>
+<text x="612" y="705" class="mm-font jb-dv" text-anchor="start" data-en="81.45%" data-zh="81.45%">81.45%</text>
+<text x="612" y="729" class="mm-font jb-dd" text-anchor="start" data-en="▼ 7.31 pts" data-zh="▼ 7.31 個百分點">▼ 7.31 個百分點</text>
+<text x="816" y="676" class="mm-font jb-dl" text-anchor="start" data-en="Tapped Start Sync" data-zh="點擊開始同步">點擊開始同步</text>
+<text x="816" y="705" class="mm-font jb-dv" text-anchor="start" data-en="61.05%" data-zh="61.05%">61.05%</text>
+<text x="816" y="729" class="mm-font jb-dd hi" text-anchor="start" data-en="▼ 20.40 pts" data-zh="▼ 20.40 個百分點">▼ 20.40 個百分點</text>
+<text x="1020" y="676" class="mm-font jb-dl" text-anchor="start" data-en="≥1 account synced" data-zh="至少一個帳戶同步成功">至少一個帳戶同步成功</text>
+<text x="1020" y="705" class="mm-font jb-dv" text-anchor="start" data-en="42.30%" data-zh="42.30%">42.30%</text>
+<text x="1020" y="729" class="mm-font jb-dd hi" text-anchor="start" data-en="▼ 18.75 pts" data-zh="▼ 18.75 個百分點">▼ 18.75 個百分點</text>
+<text x="1020" y="768" class="mm-font jb-dl" text-anchor="start" data-en="Of failures, wrong login" data-zh="同步失敗中，帳密錯誤佔">同步失敗中，帳密錯誤佔</text>
+<text x="1020" y="797" class="mm-font jb-dv" text-anchor="start" data-en="44%" data-zh="44%">44%</text>
 </svg></div>
       </figure>
       <figure class="sp-map">
