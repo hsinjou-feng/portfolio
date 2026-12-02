@@ -265,6 +265,19 @@ html[lang="en"] .lang-opt[data-lang="en"], html[lang="zh-Hant"] .lang-opt[data-l
   .work-thumb { order: -1; }
 }
 
+/* ---- 精選作品總覽：三段經歷的能力摘要，點擊跳到該段 ---- */
+.ov-grid { margin-top: clamp(28px, 4vw, 40px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ov-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px 24px 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--soft-line); color: var(--ink); transition: border-color .25s, transform .25s; }
+.ov-card:hover { border-color: var(--soft-muted); transform: translateY(-3px); }
+.ov-co { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.ov-logo { width: 28px; height: 28px; object-fit: contain; }
+.ov-logo.tile { border-radius: 22.36%; box-shadow: 0 0 0 1px var(--soft-line); }
+.ov-meta { font-size: 12.5px; color: var(--soft-muted); }
+.ov-cap { margin-top: 10px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); transition: color .2s; }
+.ov-card:hover .ov-cap { color: var(--accent); }
+.ov-desc { font-size: 14px; line-height: 1.7; color: var(--muted); }
+@media (max-width: 800px) { .ov-grid { grid-template-columns: 1fr; gap: 12px; } .ov-card { padding: 18px 20px 20px; } }
+
 /* ---- Dcard 卡片（首頁） ---- */
 .panel { margin-top: 56px; background: var(--surface); border: 1px solid var(--soft-line); border-radius: clamp(24px, 3vw, 32px); padding: clamp(24px, 4vw, 48px); }
 .panel-head { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 24px); }
@@ -474,6 +487,26 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section id="work">
   <div class="wrap">
     <h2 class="section-title" data-en="Selected Work" data-zh="精選作品">Selected Work</h2>
+    <nav class="ov-grid" aria-label="Career overview">
+      <a class="ov-card" href="#goingcloud">
+        <span class="ov-co"><img class="ov-logo tile" src="assets/goingcloud-logo.png" alt="" width="28" height="28" loading="lazy"><span>Going Cloud</span></span>
+        <span class="ov-meta">2026・Lead Product &amp; Delivery Manager</span>
+        <span class="ov-cap">Organizational Leverage</span>
+        <span class="ov-desc" data-en="Turned lessons from single projects into reusable standards that scale the team's delivery capacity" data-zh="把單一專案的經驗沉澱成可複用的標準，放大團隊的交付能力">把單一專案的經驗沉澱成可複用的標準，放大團隊的交付能力</span>
+      </a>
+      <a class="ov-card" href="#dcard">
+        <span class="ov-co"><img class="ov-logo" src="assets/dcard-logo.png" alt="" width="28" height="28" loading="lazy"><span>Dcard</span></span>
+        <span class="ov-meta">2023–2026・Senior Product Manager</span>
+        <span class="ov-cap">Strategy Ownership</span>
+        <span class="ov-desc" data-en="Found the growth bottleneck in the platform ecosystem and owned the creator-side strategy and roadmap" data-zh="從平台生態系找出成長瓶頸，主導作者端策略與發展路徑圖">從平台生態系找出成長瓶頸，主導作者端策略與發展路徑圖</span>
+      </a>
+      <a class="ov-card" href="#moneybook">
+        <span class="ov-co"><img class="ov-logo" src="assets/moneybook-logo.png" alt="" width="28" height="28" loading="lazy"><span>Moneybook 麻布記帳</span></span>
+        <span class="ov-meta">2018–2023・Senior Product Manager</span>
+        <span class="ov-cap">Growth &amp; Business Acumen</span>
+        <span class="ov-desc" data-en="Drove activation and retention from user value, and planned the path to subscription revenue" data-zh="從使用者價值出發推動啟動與留存，並規劃訂閱變現路徑">從使用者價值出發推動啟動與留存，並規劃訂閱變現路徑</span>
+      </a>
+    </nav>
 
     <article class="panel" id="goingcloud">
       <header class="panel-head">
