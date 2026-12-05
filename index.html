@@ -419,8 +419,15 @@ html[lang="en"] .sl-i:not(:last-child) { margin-right:.3em; }
 .t-name { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .t-role { color: var(--soft-muted); font-size: 14px; line-height: 1.5; }
 .t-rel { align-self: flex-start; padding: 4px 12px; border-radius: 10px; line-height: 1.5; background: transparent; border: 1px solid var(--soft-chip); font-size: 13px; color: var(--soft-muted); }
+.t-sub { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.t-hl { display: flex; flex-direction: column; gap: 8px; }
+.t-pull { font-size: 1.15rem; font-weight: 700; line-height: 1.55; letter-spacing: -0.005em; color: var(--ink); }
+.t-tr { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.t-tr:empty { display: none; }
+.t-tags { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.t-tags li { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
 .t-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.t-quote { margin: 0; font-size: 1rem; line-height: 1.8; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
+.t-quote { margin: 0; font-size: .95rem; line-height: 1.8; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
 .t-card.open .t-quote { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
 .t-quote p + p { margin-top: 10px; }
 .t-toggle { margin-top: auto; padding: 8px 16px; border: 1px solid var(--soft-chip); border-radius: 12px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
@@ -716,7 +723,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section id="recommendation">
   <div class="wrap">
     <div class="t-head">
-      <h2 class="section-title" data-en="Recommendation" data-zh="推薦">Recommendation</h2>
+      <div>
+        <h2 class="section-title" data-en="Recommendation" data-zh="推薦">Recommendation</h2>
+        <p class="t-sub" data-en="From managers, designers and an engineer I have worked with" data-zh="來自主管、設計師與工程師的推薦">來自主管、設計師與工程師的推薦</p>
+      </div>
       <div class="t-nav">
         <button class="t-arrow" type="button" id="tPrev" aria-label="Previous">←</button>
         <button class="t-arrow" type="button" id="tNext" aria-label="Next">→</button>
@@ -726,10 +736,31 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="t-track" id="tTrack" tabindex="0" role="region" aria-label="Recommendations">
       <figure class="t-card">
         <figcaption class="t-person">
+          <div class="t-avatar"><img src="assets/avatar-michael-you.jpg" alt="Michael You" width="120" height="120" loading="lazy"></div>
+          <div><div class="t-name">Michael You</div><div class="t-role">Director of Social, Dcard</div></div>
+        </figcaption>
+        <span class="t-rel">Managed Abby directly at Dcard</span>
+        <div class="t-hl">
+          <p class="t-pull">“…operated above her level at Dcard and is ready for a role with broader scope…”</p>
+          <p class="t-tr" data-en="" data-zh="在 Dcard 的表現超出職級，已準備好承擔範圍更廣的職責">在 Dcard 的表現超出職級，已準備好承擔範圍更廣的職責</p>
+          <ul class="t-tags"><li data-en="Ownership" data-zh="主動當責">主動當責</li><li data-en="Shaping product direction" data-zh="影響產品方向">影響產品方向</li></ul>
+        </div>
+        <div class="t-body">
+          <blockquote class="t-quote"><p>I managed Abby at Dcard, where she was a Senior Product Manager on our community product and the PM I trusted most with hard, ambiguous work. When we launched our first subscription product, few people on the team had built one before. Abby filled the gaps herself, from the user journey to the payment integration, and we shipped on schedule. She also set her own agenda. She spotted problems in the product before anyone assigned them, wrote up what we should change, and several of her proposals shaped our product direction.</p><p>Abby writes the most thorough specs I&#39;ve seen from a PM. Her documents anticipate problems before engineering runs into them, and she keeps them current so the whole team works from the same picture. Her engineers and designers told me the same thing: they could relax when Abby owned a project. She operated above her level at Dcard and is ready for a role with broader scope in product strategy and cross-functional work. I&#39;d hire her again without hesitation.</p></blockquote>
+          <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
+        </div>
+      </figure>
+      <figure class="t-card">
+        <figcaption class="t-person">
           <div class="t-avatar"><img src="assets/avatar-cj-chang.jpg" alt="CJ Chang" width="120" height="120" loading="lazy"></div>
           <div><div class="t-name">CJ Chang</div><div class="t-role">Sr. Product Manager, Line Pay</div></div>
         </figcaption>
         <span class="t-rel">Managed Abby directly at Moneybook</span>
+        <div class="t-hl">
+          <p class="t-pull">“…start with high-level business problems and break them down into actionable tactics…”</p>
+          <p class="t-tr" data-en="" data-zh="從高層次的商業問題出發，拆解成可執行的策略">從高層次的商業問題出發，拆解成可執行的策略</p>
+          <ul class="t-tags"><li data-en="Data analysis" data-zh="數據分析">數據分析</li><li data-en="Roadmap planning" data-zh="路線圖規劃">路線圖規劃</li></ul>
+        </div>
         <div class="t-body">
           <blockquote class="t-quote"><p>Abby is a talented and seasoned product manager. I had the pleasure of working with her during our time at Moneybook. Her data analysis skills are highly impressive—not only does she excel in SQL, but she also possesses a solid foundation in statistics, enabling her to tackle even the most complex requirements with ease.</p><p>When it comes to roadmap planning, Abby has the ability to start with high-level business problems and break them down into actionable tactics, supported by both quantitative and qualitative data. She is always in pursuit of better approaches to improve her performance and deepen her product knowledge.</p><p>I firmly believe that any team with Abby on board will see a significant boost in performance. I highly recommend her without hesitation.</p></blockquote>
           <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
@@ -737,12 +768,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </figure>
       <figure class="t-card">
         <figcaption class="t-person">
-          <div class="t-avatar"><img src="assets/avatar-lian-yeh.jpg" alt="Lian Yeh" width="120" height="120" loading="lazy"></div>
-          <div><div class="t-name">Lian Yeh</div><div class="t-role">Staff Product Designer, Pinkoi</div></div>
+          <div class="t-avatar"><img src="assets/avatar-alex-wu.jpg" alt="Alex Wu" width="120" height="120" loading="lazy"></div>
+          <div><div class="t-name">Alex Wu</div><div class="t-role">Head of Engineering, Going Cloud</div></div>
         </figcaption>
-        <span class="t-rel">Worked with Abby on the same team at Dcard</span>
+        <span class="t-rel">Worked with Abby on the same team at Moneybook</span>
+        <div class="t-hl">
+          <p class="t-pull">“…a deep understanding of software development processes…”</p>
+          <p class="t-tr" data-en="" data-zh="深入理解軟體開發流程">深入理解軟體開發流程</p>
+          <ul class="t-tags"><li data-en="Technical understanding" data-zh="技術理解">技術理解</li><li data-en="Industry knowledge" data-zh="產業知識">產業知識</li></ul>
+        </div>
         <div class="t-body">
-          <blockquote class="t-quote"><p>With a solid background in psychology and work experience in startups, Abby possesses the ability to integrate projects and solve various problems. Additionally, she has strong management skills to execute projects with precision and efficiency. She also has excellent communication skills to collaborate with cross-departments, which can lead the team in the right direction.</p><p>Abby is also talented in composing product documentation which is easy to read and applies exact phrasing, making it easily understandable for everyone.</p><p>Abby's highly proactive approach to a self-learning mindset impresses me a lot, and she can also bring a different perspective to the team. With her work experiences, management skills and personality, I’d definitely recommend working with Abby.</p></blockquote>
+          <blockquote class="t-quote"><p>Abby is an outstanding product manager with a deep understanding of software development processes and extensive industry knowledge. She not only prioritizes outcomes but also values contributions to team dynamics and fostering collaboration. Abby&#39;s &#39;Mission Possible&#39; mindset inspires others to overcome challenges and achieve success, making her an invaluable asset to any team or project.</p></blockquote>
           <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
         </div>
       </figure>
@@ -752,8 +788,29 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div><div class="t-name">Deming Huang</div><div class="t-role">Senior Android Developer, Dcard</div></div>
         </figcaption>
         <span class="t-rel">Worked with Abby on the same team at Dcard</span>
+        <div class="t-hl">
+          <p class="t-pull">“…sees it through to completion with attention to detail.”</p>
+          <p class="t-tr" data-en="" data-zh="貫徹到底，並注重每個細節">貫徹到底，並注重每個細節</p>
+          <ul class="t-tags"><li data-en="Execution" data-zh="執行到底">執行到底</li><li data-en="Team-first" data-zh="團隊優先">團隊優先</li></ul>
+        </div>
         <div class="t-body">
           <blockquote class="t-quote"><p>I am pleased to recommend Abby, who served as a Product Manager during our time working together. Abby is an exceptional professional who consistently demonstrates outstanding performance and unwavering commitment to achieving results.</p><p>What sets Abby apart is her mission-driven approach to work. When she takes on a project or responsibility, she sees it through to completion with attention to detail. Rather than shying away from challenges, Abby tackles problems head-on with a solution-oriented mindset, making her an invaluable asset to any team.</p><p>One of Abby's most admirable qualities is her team-first mentality. She consistently goes above and beyond her core responsibilities, often taking on additional tasks to support her colleagues and ensure the team's overall success. Her collaborative spirit and willingness to contribute wherever needed creates a positive and productive work environment.</p><p>Abby's combination of execution ability and dedication makes her an exceptional Product Manager. It has been an absolute privilege to work alongside her, and I am confident she will bring the same level of excellence and commitment to any organization fortunate enough to have her. I recommend Abby without reservation.</p></blockquote>
+          <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
+        </div>
+      </figure>
+      <figure class="t-card">
+        <figcaption class="t-person">
+          <div class="t-avatar"><img src="assets/avatar-lian-yeh.jpg" alt="Lian Yeh" width="120" height="120" loading="lazy"></div>
+          <div><div class="t-name">Lian Yeh</div><div class="t-role">Staff Product Designer, Pinkoi</div></div>
+        </figcaption>
+        <span class="t-rel">Worked with Abby on the same team at Dcard</span>
+        <div class="t-hl">
+          <p class="t-pull">“…collaborate with cross-departments, which can lead the team in the right direction.”</p>
+          <p class="t-tr" data-en="" data-zh="與跨部門協作，帶領團隊朝正確方向前進">與跨部門協作，帶領團隊朝正確方向前進</p>
+          <ul class="t-tags"><li data-en="Cross-team communication" data-zh="跨部門溝通">跨部門溝通</li><li data-en="Psychology perspective" data-zh="心理學視角">心理學視角</li></ul>
+        </div>
+        <div class="t-body">
+          <blockquote class="t-quote"><p>With a solid background in psychology and work experience in startups, Abby possesses the ability to integrate projects and solve various problems. Additionally, she has strong management skills to execute projects with precision and efficiency. She also has excellent communication skills to collaborate with cross-departments, which can lead the team in the right direction.</p><p>Abby is also talented in composing product documentation which is easy to read and applies exact phrasing, making it easily understandable for everyone.</p><p>Abby's highly proactive approach to a self-learning mindset impresses me a lot, and she can also bring a different perspective to the team. With her work experiences, management skills and personality, I’d definitely recommend working with Abby.</p></blockquote>
           <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
         </div>
       </figure>
@@ -763,6 +820,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div><div class="t-name">Lulu Chang</div><div class="t-role">Sr. Product Designer, ViewSonic</div></div>
         </figcaption>
         <span class="t-rel">Worked with Abby on the same team at Dcard</span>
+        <div class="t-hl">
+          <p class="t-pull">“…brings a great sense of reassurance and trust to the team…”</p>
+          <p class="t-tr" data-en="" data-zh="為團隊帶來安心與信任">為團隊帶來安心與信任</p>
+          <ul class="t-tags"><li data-en="Requirements analysis" data-zh="需求分析">需求分析</li><li data-en="Supports teammates" data-zh="支持隊友">支持隊友</li></ul>
+        </div>
         <div class="t-body">
           <blockquote class="t-quote"><p>Abby, as a product manager, possesses excellent analytical skills, which allow her to systematically analyze requirements in the early stages of a project and provide precise feedback to the team members. Together with the team, she makes well-informed decisions, ensuring that the subsequent development work can proceed smoothly and with confidence.</p><p>Additionally, she is a dedicated and responsible team member who can fully focus on her work. She is reliable to work with, easy to communicate with, and proactively supports her teammates, whether in terms of psychological encouragement or practical work needs. She brings a great sense of reassurance and trust to the team, making her an excellent team player.</p><p>I would love to have the opportunity to work with her again!</p></blockquote>
           <button class="t-toggle" type="button" aria-expanded="false"><span class="more" data-en="Read more" data-zh="展開全文">Read more</span><span class="less" data-en="Show less" data-zh="收合">Show less</span></button>
