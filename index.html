@@ -215,21 +215,6 @@ html[lang="en"] .lang-opt[data-lang="en"], html[lang="zh-Hant"] .lang-opt[data-l
 @media (max-width: 800px) {
   .hero-grid { grid-template-columns: 1fr; }
 }
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  margin: clamp(28px, 5vh, 56px) 0;
-  padding: 14px 0;
-  white-space: nowrap;
-}
-.marquee-track { display: inline-flex; animation: slide 28s linear infinite; }
-.marquee-track span {
-  font-size: clamp(1.4rem, 3.4vw, 2.4rem);
-  font-weight: 300;
-  padding-right: 1.4em;
-}
-.marquee-track span::after { content: "/"; color: var(--accent); padding-left: 1.4em; }
-@keyframes slide { to { transform: translateX(-50%); } }
 .hero-tagline { font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 500; max-width: 24em; line-height: 1.4; }
 .scroll-hint { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; margin-top: 32px; }
 .scroll-hint i { width: 48px; height: 1px; background: var(--muted); display: block; }
@@ -445,9 +430,14 @@ footer { background: var(--surface); color: var(--muted); font-size: 14px; paddi
 footer a { color: inherit; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+/* ---- 捲動淡入：由 JS 加上 .rv，進入畫面時加 .in；動畫結束後移除，不影響原本的 hover 效果 ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.3,1) !important; }
+  .rv.in { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
   * { transition: none !important; }
 }
 
@@ -959,6 +949,76 @@ img { -webkit-user-drag: none; }
   ['contextmenu', 'copy', 'cut', 'selectstart', 'dragstart'].forEach(function (type) {
     document.addEventListener(type, function (e) { if (!editable(e.target)) e.preventDefault(); });
   });
+})();
+</script>
+<script>
+/* 捲動淡入與成果數字跳動；系統設定「減少動態效果」或瀏覽器不支援時，內容直接顯示 */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 1. 捲動淡入：同一組內的元素依序出現
+  var groups = [['#work .section-title'], ['.ov-card'], ['#work .panel'], ['#recommendation .t-head', '#recommendation .t-track', '#recommendation .t-more']];
+  var targets = [];
+  groups.forEach(function (sel) {
+    sel.forEach(function (q, gi) {
+      document.querySelectorAll(q).forEach(function (el, i) {
+        var top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight * 0.9) return; // 一載入就在畫面內的不做動畫
+        el.classList.add('rv');
+        el.style.transitionDelay = ((q === '.ov-card' ? i : gi) * 0.08) + 's';
+        targets.push(el);
+      });
+    });
+  });
+  function done(el) {
+    // 動畫結束後移除，恢復卡片原本的 hover 效果
+    var delay = parseFloat(el.style.transitionDelay) || 0;
+    setTimeout(function () { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, (delay + 0.65) * 1000);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      done(en.target);
+      en.target.classList.add('in');
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+
+  // 2. 成果數字：捲到畫面時從 0 跳到最終數字（只處理純數字型成果）
+  var nums = [];
+  document.querySelectorAll('.invest-result strong:not([data-en])').forEach(function (el) {
+    var final = el.textContent;
+    if (!/\d/.test(final)) return;
+    var parts = final.split(/(\d+(?:\.\d+)?)/);
+    el.setAttribute('aria-label', final);
+    el.textContent = parts.map(function (p, i) { return i % 2 ? (p.indexOf('.') > -1 ? (0).toFixed(p.split('.')[1].length) : '0') : p; }).join('');
+    nums.push({ el: el, parts: parts, final: final });
+  });
+  function count(n) {
+    var start = null, dur = 900;
+    function frame(t) {
+      if (start === null) start = t;
+      var k = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - k, 3);
+      if (k >= 1) { n.el.textContent = n.final; return; }
+      n.el.textContent = n.parts.map(function (p, i) {
+        if (!(i % 2)) return p;
+        var d = p.indexOf('.') > -1 ? p.split('.')[1].length : 0;
+        return (parseFloat(p) * e).toFixed(d);
+      }).join('');
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io2 = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io2.unobserve(en.target);
+      nums.forEach(function (n) { if (n.el === en.target) setTimeout(function () { count(n); }, 150); });
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  nums.forEach(function (n) { io2.observe(n.el); });
 })();
 </script>
 </body>
