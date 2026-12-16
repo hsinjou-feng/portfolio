@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 原始內文為中文；在畫面出現前先套用訪客的語言，避免切換鈕閃動 */
-(function(){var l='en';try{if(localStorage.getItem('lang')==='zh')l='zh-Hant';}catch(e){}document.documentElement.lang=l;})();</script>
+(function(){var z=/^zh/i.test(navigator.language||'');try{var v=localStorage.getItem('lang');if(v==='zh'||v==='en')z=v==='zh';}catch(e){}document.documentElement.lang=z?'zh-Hant':'en';})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>優化 Dcard 發文流程 Posting Flow｜馮欣柔 Abby Feng</title>
 <meta name="description" content="重新設計 Dcard 發文流程，從系統分類優先改為創作表達優先，每日平均發文人數 +12%。Dcard posting flow redesign by Abby Feng: daily average posters +12%.">
@@ -128,19 +128,22 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ============ Nav ============ */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 20;
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  transition: background-color .4s ease, color .4s ease;
 }
+/* 頁面最上方時透明；往下捲後變成深色實底、文字反白、姓名職稱縮小 */
+.nav.scrolled { background: var(--ink); color: var(--surface); }
+.nav .brand-text { transform-origin: left center; transition: transform .4s ease; }
+.nav.scrolled .brand-text { transform: scale(.88); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .nav .brand { font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; }
-.nav .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface); }
+.nav .avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface); }
 .nav .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .nav .brand-name { font-weight: 800; font-size: 16px; }
-.nav .brand-role { font-weight: 400; font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.nav .brand-role { font-weight: 400; font-size: 13px; opacity: .68; letter-spacing: 0; }
 .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-size: 12.5px; font-weight: 500; letter-spacing: .12em; }
-.nav ul a { color: var(--muted); transition: color .2s; }
-.nav ul a:hover, .nav ul a:focus-visible { color: var(--accent); }
+.nav ul a { transition: opacity .3s ease; }
+.nav ul a:hover { opacity: .5; }
 .nav nav { margin-left: auto; margin-right: 20px; }
 /* 語言切換：膠囊分段樣式，目前語言反白 */
 .lang {
@@ -152,7 +155,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .lang:hover { border-color: var(--muted); }
 .lang-opt { min-width: 2.6em; padding: 4px 8px; text-align: center; transition: background-color .3s, color .3s; }
 .lang-opt:hover { color: var(--ink); }
+.nav.scrolled .lang { color: inherit; border-color: color-mix(in srgb, var(--surface) 35%, transparent); }
+.nav.scrolled .lang:hover { border-color: var(--surface); }
+.nav.scrolled .lang-opt:hover { color: inherit; }
 html[lang="en"] .lang-opt[data-lang="en"], html[lang="zh-Hant"] .lang-opt[data-lang="zh"] { background: var(--ink); color: var(--surface); font-weight: 600; }
+html[lang="en"] .nav.scrolled .lang-opt[data-lang="en"], html[lang="zh-Hant"] .nav.scrolled .lang-opt[data-lang="zh"] { background: var(--surface); color: var(--ink); }
 @media (max-width: 720px) { .nav ul { display: none; } }
 @media (max-width: 520px) { .nav .brand-name { font-size: 14px; } .nav .brand-role { font-size: 12px; } }
 
@@ -724,7 +731,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   onScroll();
 
   // EN / 中 toggle
-  var lang = 'en'; // 預設英文；訪客手動切換後會記住選擇
+  var lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en'; // 預設依瀏覽器語言；訪客手動切換後會記住選擇
   try { var saved = localStorage.getItem('lang'); if (saved === 'zh' || saved === 'en') lang = saved; } catch (e) {}
 
   function apply() {
