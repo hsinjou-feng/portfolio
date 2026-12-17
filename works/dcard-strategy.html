@@ -126,10 +126,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 20;
   color: var(--ink);
-  transition: background-color .4s ease, color .4s ease;
+  transition: background-color .4s ease, box-shadow .4s ease;
 }
-/* 頁面最上方時透明；往下捲後變成深色實底、文字反白、姓名職稱縮小 */
-.nav.scrolled { background: var(--ink); color: var(--surface); }
+/* 頁面最上方時透明；往下捲後變成淺色半透明加底部細線、姓名職稱縮小 */
+.nav.scrolled {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+}
 .nav .brand-text { transform-origin: left center; transition: transform .4s ease; }
 .nav.scrolled .brand-text { transform: scale(.88); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
@@ -152,11 +156,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .lang:hover { border-color: var(--muted); }
 .lang-opt { min-width: 2.6em; padding: 4px 8px; text-align: center; transition: background-color .3s, color .3s; }
 .lang-opt:hover { color: var(--ink); }
-.nav.scrolled .lang { color: inherit; border-color: color-mix(in srgb, var(--surface) 35%, transparent); }
-.nav.scrolled .lang:hover { border-color: var(--surface); }
-.nav.scrolled .lang-opt:hover { color: inherit; }
 html[lang="en"] .lang-opt[data-lang="en"], html[lang="zh-Hant"] .lang-opt[data-lang="zh"] { background: var(--ink); color: var(--surface); font-weight: 600; }
-html[lang="en"] .nav.scrolled .lang-opt[data-lang="en"], html[lang="zh-Hant"] .nav.scrolled .lang-opt[data-lang="zh"] { background: var(--surface); color: var(--ink); }
 @media (max-width: 720px) { .nav ul { display: none; } }
 @media (max-width: 520px) { .nav .brand-name { font-size: 14px; } .nav .brand-role { font-size: 12px; } }
 
