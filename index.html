@@ -77,7 +77,7 @@
   --ink:      #101828;   /* 主要文字 */
   --muted:    #5B6676;   /* 次要文字 */
   --line:     #D3D9E2;   /* 分隔線 */
-  --soft:     #F4F4F6;   /* 淡灰卡片底色（推薦卡片） */
+  --soft:     #F4F4F6;   /* 淡灰底色（小卡封面、箭頭按鈕） */
   --soft-line: #E4E4F1; /* 淡灰卡片外框 */
   --soft-chip: #DADAE7; /* 淡灰卡片內標籤、按鈕外框 */
   --soft-muted: #858593; /* 淡灰卡片內次要文字 */
@@ -129,11 +129,12 @@ img { max-width: 100%; display: block; }
 section { padding: clamp(72px, 12vw, 140px) 0; }
 h1, h2, h3, h4, p { margin: 0; }
 .section-title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 600;
+  font-size: clamp(2.2rem, 5.4vw, 4.25rem);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
+@media (max-width: 800px) { .section-title { font-size: 1.8rem; } } /* 避免英文標題超出手機畫面 */
 
 /* ============ Nav ============ */
 .nav {
@@ -351,10 +352,14 @@ html:lang(en) .hero-title { font-size: clamp(2rem, 4.2vw, 3.25rem); } /* 英文�
   .ov-grid { margin-top: 12px; gap: 5px; }
   .ov-card { padding-top: 4px; padding-bottom: 5px; }
 }
-@media (max-width: 374px) { #recommendation .section-title { font-size: 1.5rem; } } /* 避免英文標題把箭頭擠出畫面 */
+@media (max-width: 400px) { html:lang(en) #recommendation .section-title { font-size: 1.6rem; } }
+@media (max-width: 374px) { html:lang(en) #recommendation .section-title { font-size: 1.45rem; } }
+@media (max-width: 355px) { .ov-card { padding-left: 50px; padding-right: 40px; } .ov-logo { left: 12px; } .ov-arrow { right: 8px; } .ov-meta { font-size: 11px; } } /* 極窄手機：避免職稱撐出畫面 */
+@media (max-width: 345px) { html:lang(en) #recommendation .section-title { font-size: 1.2rem; } } /* 避免英文標題把箭頭擠出畫面 */
 
 /* ---- Dcard 卡片（首頁） ---- */
-.panel { margin-top: 56px; background: var(--surface); border: 1px solid var(--soft-line); border-radius: clamp(24px, 3vw, 32px); padding: clamp(24px, 4vw, 48px); }
+.panel { margin-top: clamp(48px, 5vw, 72px); border-top: 1px solid var(--soft-line); padding-top: clamp(48px, 5vw, 72px); scroll-margin-top: calc(24px - clamp(48px, 5vw, 72px)); } /* 沒有外框，各段經歷之間以淡色細線分隔 */
+.section-title + .panel { margin-top: clamp(40px, 4vw, 56px); border-top: 0; padding-top: 0; scroll-margin-top: 24px; } /* 第一段緊接標題，不需要線 */
 .panel-head { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 24px); }
 .logo { flex: none; width: clamp(52px, 6vw, 72px); aspect-ratio: 1; }
 .logo img { width: 100%; height: 100%; object-fit: contain; }
@@ -379,10 +384,11 @@ html:lang(en) .hero-title { font-size: clamp(2rem, 4.2vw, 3.25rem); } /* 英文�
 .invest-stage { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
 .invest-card h5 { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
 .invest-card h5 span { display: inline-block; }
-html:lang(en) .invest-card h5 span + span { margin-left: .28em; }
+html:lang(en) .invest-card h5 span { display: inline; }
+html:lang(en) .invest-card h5 span + span::before { content: " "; } /* 用空格分隔，換行時第二行不會縮排 */
 .invest-problem { color: var(--muted); font-size: 13.5px; line-height: 1.75; }
 .invest-result { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 2px; }
-.invest-result strong { font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.invest-result strong { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
 .invest-label { font-size: 13px; line-height: 1.6; color: var(--muted); }
 .invest-note { display: inline-block; white-space: nowrap; font-size: 13px; color: var(--muted); }
 .invest-btn { margin-top: 6px; padding: 10px 18px; border-radius: 12px; background: transparent; border: 1px solid var(--soft-chip); box-shadow: none; font-size: 14px; font-weight: 600; color: var(--ink); transition: background .2s, color .2s; }
@@ -436,19 +442,21 @@ html:lang(en) .invest-card h5 span + span { margin-left: .28em; }
 @keyframes gc-typing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 .invest-btn .btn-lock { width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; }
 .invest-problem + .invest-btn { margin-top: auto; } /* 沒有成效數字的小卡，按鈕仍貼齊卡片底部 */
-.panel-foot { margin-top: 16px; }
-.strategy-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--soft-line); transition: background .25s, color .25s, transform .25s; position: relative;}
-.sl-text { display: flex; flex-direction: column; gap: 2px; }
-.sl-text strong { font-size: 1rem; font-weight: 700; }
-.sl-text strong .sl-lock { width: 16px; height: 16px; margin-right: 6px; vertical-align: -2px; }
-.sl-text strong span { font-size: inherit; color: inherit; }
-.sl-text span { font-size: 13px; color: var(--muted); transition: color .25s; }
-.sl-i { font-style:normal; display:inline-block; white-space:nowrap; }
-html[lang="en"] .sl-i:not(:last-child) { margin-right:.3em; }
-.sl-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 18px; transition: background .25s, color .25s, transform .25s; }
-.strategy-link:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-.strategy-link:hover .sl-text span { color: color-mix(in srgb, var(--surface) 70%, transparent); }
-.strategy-link:hover .sl-arrow { background: var(--surface); color: var(--ink); transform: translateX(4px); }
+.panel-foot { margin-top: 28px; }
+@media (min-width: 901px) { /* 桌機：左欄 logo、標題與策略按鈕，右兩欄說明，欄寬與下方三張小卡對齊 */
+  .panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 16px; }
+  .panel-head { grid-area: 1 / 1; display: block; padding-right: 24px; }
+  .panel-head .logo { margin-bottom: 20px; }
+  .panel-title { margin-top: 6px; }
+  .panel-meta { grid-area: 1 / 2 / 3 / 4; margin-top: 0; align-content: start; }
+  .panel-foot { grid-area: 2 / 1; margin-top: 24px; }
+  .invest-row { grid-area: 3 / 1 / 4 / 4; margin-top: clamp(32px, 4vw, 48px); }
+}
+.strategy-link { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; background: var(--ink); color: var(--surface); font-size: 15px; font-weight: 600; line-height: 1.5; transition: background .25s; }
+.strategy-link:hover { background: var(--accent); }
+.sl-lock { flex: none; width: 16px; height: 16px; }
+.sl-arrow { transition: transform .25s; }
+.strategy-link:hover .sl-arrow { transform: translateX(4px); }
 @media (max-width: 760px) {
   .meta-row { grid-template-columns: 1fr; gap: 2px; }
   .invest-grid, .invest-grid.cols-2 { grid-template-columns: 1fr; }
@@ -486,7 +494,7 @@ html[lang="en"] .sl-i:not(:last-child) { margin-right:.3em; }
 .t-track { --tp: min(48px, var(--pad)); margin: 28px calc(-1 * var(--tp)) -48px; padding: 24px var(--tp) 96px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--tp); scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .t-track::-webkit-scrollbar { display: none; }
 .t-track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.t-card { flex: 0 0 calc((100% - 16px) / 2); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: 24px; padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: var(--soft); border: 1px solid var(--soft-line); }
+.t-card { flex: 0 0 calc((100% - 16px) / 2); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: 24px; padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: var(--surface); border: 1px solid var(--soft-line); }
 .t-person { display: flex; align-items: center; gap: 14px; }
 .t-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--soft-chip); overflow: hidden; }
 .t-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -614,6 +622,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="meta-row"><dt data-en="Problem" data-zh="問題摘要">問題摘要</dt><dd data-en="The bank's AI multi-agent chatbot projects ran in parallel under different contacts and business units, but <strong>without shared requirement definitions, acceptance standards or delivery formats</strong>, the client had to keep adapting to each project's way of working, and the team carried repeated communication and rework costs." data-zh="銀行的 AI Multi-Agent Chatbot 專案由不同窗口與業務單位並行推進，但<strong>缺乏共通的需求定義、驗收標準與交付格式</strong>，客戶端需反覆適應不同專案的合作方式，團隊也承擔重複溝通與調整的成本。">銀行的 AI Multi-Agent Chatbot 專案由不同窗口與業務單位並行推進，但<strong>缺乏共通的需求定義、驗收標準與交付格式</strong>，客戶端需反覆適應不同專案的合作方式，團隊也承擔重複溝通與調整的成本。</dd></div>
       </dl>
 
+      <div class="panel-foot">
+        <a class="strategy-link" href="works/going-cloud-strategy.html"><svg class="sl-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</span><span class="sl-arrow" aria-hidden="true">→</span></a>
+      </div>
+
       <div class="invest-row">
         <div class="invest-grid">
           <a class="invest-card" href="works/llm-quality-acceptance.html">
@@ -668,13 +680,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </a>
         </div>
       </div>
-
-      <div class="panel-foot">
-        <a class="strategy-link" href="works/going-cloud-strategy.html">
-          <span class="sl-text"><strong><svg class="sl-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</span></strong><span><i class="sl-i" data-en="Background &amp; problem, " data-zh="背景與問題、">背景與問題、</i><i class="sl-i" data-en="Core strategy, " data-zh="核心策略、">核心策略、</i><i class="sl-i" data-en="Outcome" data-zh="策略成果">策略成果</i></span></span>
-          <span class="sl-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
     </article>
 
     <article class="panel" id="dcard">
@@ -692,6 +697,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="meta-row"><dt data-en="Ownership" data-zh="策略責任">策略責任</dt><dd data-en="Owned <strong>the overall creator-side strategy and roadmap</strong>. Combining user interviews with data analysis, I identified the key problems in creators' growth journey and defined the strategic direction and investment priorities. After aligning with stakeholders (CEO, CPO, Marketing Director), I coordinated cross-functional teams to ship the product and kept tracking results, keeping product development aligned with overall business goals." data-zh="負責<strong>作者端整體策略及發展路徑圖</strong>，結合使用者訪談與數據分析，辨識作者成長過程中的關鍵問題，定義策略方向與投資優先順序；與利害關係人 (CEO、CPO、Marketing Director) 討論並取得策略共識後，協調跨職能團隊推動產品落地，並持續追蹤策略成效，確保產品發展與整體業務目標一致。">負責<strong>作者端整體策略及發展路徑圖</strong>，結合使用者訪談與數據分析，辨識作者成長過程中的關鍵問題，定義策略方向與投資優先順序；與利害關係人 (CEO、CPO、Marketing Director) 討論並取得策略共識後，協調跨職能團隊推動產品落地，並持續追蹤策略成效，確保產品發展與整體業務目標一致。</dd></div>
         <div class="meta-row"><dt data-en="Problem" data-zh="問題摘要">問題摘要</dt><dd data-en="Creators are Dcard's core growth engine, but as daily active users (DAU) kept growing, <strong>the number of daily posters did not grow with it</strong>, meaning traffic growth had not been effectively converted into a stable content supply." data-zh="作者是 Dcard 的核心成長引擎，但隨著日活躍使用者 (DAU) 持續成長，<strong>每日發文人數並未同步增加</strong>，代表平台流量成長尚未有效轉化為穩定的內容供給。">作者是 Dcard 的核心成長引擎，但隨著日活躍使用者 (DAU) 持續成長，<strong>每日發文人數並未同步增加</strong>，代表平台流量成長尚未有效轉化為穩定的內容供給。</dd></div>
       </dl>
+
+      <div class="panel-foot">
+        <a class="strategy-link" href="works/dcard-strategy.html"><span data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</span><span class="sl-arrow" aria-hidden="true">→</span></a>
+      </div>
 
       <div class="invest-row">
         <div class="invest-grid">
@@ -727,13 +736,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </a>
         </div>
       </div>
-
-      <div class="panel-foot">
-        <a class="strategy-link" href="works/dcard-strategy.html">
-          <span class="sl-text"><strong data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</strong><span><i class="sl-i" data-en="Background &amp; problem, " data-zh="背景與問題、">背景與問題、</i><i class="sl-i" data-en="Core strategy, " data-zh="核心策略、">核心策略、</i><i class="sl-i" data-en="Objectives &amp; measurement framework" data-zh="策略目標與衡量架構">策略目標與衡量架構</i></span></span>
-          <span class="sl-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
     </article>
 
     <article class="panel" id="moneybook">
@@ -751,6 +753,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="meta-row"><dt data-en="Ownership" data-zh="策略責任">策略責任</dt><dd data-en="<strong>As the product's sole Product Manager, I owned end-to-end strategy planning and execution</strong>, with improving user retention as the top goal. I worked closely with the CPO on product direction and prioritization, and combined user interviews, qualitative and quantitative analysis, and customer-support tickets to identify the key problems affecting users from Activation to Retention, form strategic judgments, and turn alignment into the product roadmap and investment priorities. From problem discovery, research and analysis, strategy planning, and project design to cross-functional collaboration and post-launch tracking, I owned it end to end." data-zh="<strong>作為產品唯一的 Product Manager，負責完整產品的策略規劃與推進</strong>，以提升使用者留存率為首要目標。我與 CPO 密切合作討論產品方向，結合使用者訪談、質化與量化數據分析及客服進線紀錄，辨識影響使用者從啟動 (Activation) 到持續回訪 (Retention) 的關鍵問題，提出策略判斷並將共識轉化為產品 Roadmap 與投資優先順序。從問題探索、研究分析、策略規劃、專案設計、跨職能協作到上線後成效追蹤，皆由我端到端負責。"><strong>作為產品唯一的 Product Manager，負責完整產品的策略規劃與推進</strong>，以提升使用者留存率為首要目標。我與 CPO 密切合作討論產品方向，結合使用者訪談、質化與量化數據分析及客服進線紀錄，辨識影響使用者從啟動 (Activation) 到持續回訪 (Retention) 的關鍵問題，提出策略判斷並將共識轉化為產品 Roadmap 與投資優先順序。從問題探索、研究分析、策略規劃、專案設計、跨職能協作到上線後成效追蹤，皆由我端到端負責。</dd></div>
         <div class="meta-row"><dt data-en="Problem" data-zh="問題摘要">問題摘要</dt><dd data-en="Moneybook's core value is consolidating users' accounts scattered across financial institutions so they can see their full financial picture in one place. But the most important growth question at the time was not just getting more users to link accounts, but <strong>how to give users a reason to keep coming back (Retention) after they have successfully activated (Activation) and experienced the core value, and so lift overall retention</strong>." data-zh="Moneybook 的核心價值是整合使用者分散於不同金融機構的帳戶，讓使用者能在單一平台掌握完整財務狀況。然而，當時產品最重要的成長課題，不只是讓更多使用者完成帳戶綁定，而是<strong>如何讓使用者在成功啟動 (Activation)、體驗產品核心價值後，仍有理由持續回訪 (Retention)，進而提升整體留存率</strong>。">Moneybook 的核心價值是整合使用者分散於不同金融機構的帳戶，讓使用者能在單一平台掌握完整財務狀況。然而，當時產品最重要的成長課題，不只是讓更多使用者完成帳戶綁定，而是<strong>如何讓使用者在成功啟動 (Activation)、體驗產品核心價值後，仍有理由持續回訪 (Retention)，進而提升整體留存率</strong>。</dd></div>
       </dl>
+
+      <div class="panel-foot">
+        <a class="strategy-link" href="works/moneybook-strategy.html"><span data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</span><span class="sl-arrow" aria-hidden="true">→</span></a>
+      </div>
 
       <div class="invest-row">
         <div class="invest-grid">
@@ -770,7 +776,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
               <span class="invest-stage" data-en="02・Realize core value (Value Realization)" data-zh="02・感知核心價值 (Value Realization)">02・感知核心價值 (Value Realization)</span>
               <h5><span data-en="Improve the experience" data-zh="優化同步完成後">優化同步完成後</span><span data-en="after sync completes" data-zh="的體驗">的體驗</span></h5>
               <p class="invest-problem" data-en="After linking, the experience still centered on static totals, lacking information that lets users immediately understand changes in their finances and giving them little motivation to return" data-zh="完成綁定後仍以靜態總額為主，缺乏能讓使用者立即理解財務變化的資訊，難以形成持續回訪的動機">完成綁定後仍以靜態總額為主，缺乏能讓使用者立即理解財務變化的資訊，難以形成持續回訪的動機</p>
-              <p class="invest-result"><strong data-en="Higher long-term retention" data-zh="長尾留存較高">長尾留存較高</strong><span class="invest-label" data-en="Viewed the sync-complete page vs. did not" data-zh="有瀏覽同步完成頁 vs. 未瀏覽者">有瀏覽同步完成頁 vs. 未瀏覽者</span></p>
+              <p class="invest-result"><strong data-en="Higher retention" data-zh="長尾留存較高">長尾留存較高</strong><span class="invest-label" data-en="Viewed the sync-complete page vs. did not" data-zh="有瀏覽同步完成頁 vs. 未瀏覽者">有瀏覽同步完成頁 vs. 未瀏覽者</span></p>
               <span class="invest-btn" data-en="View project →" data-zh="查看專案 →">查看專案 →</span>
             </div>
           </a>
@@ -792,12 +798,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             </div>
           </a>
         </div>
-      </div>
-      <div class="panel-foot">
-        <a class="strategy-link" href="works/moneybook-strategy.html">
-          <span class="sl-text"><strong data-en="View the full strategy" data-zh="查看策略全局">查看策略全局</strong><span><i class="sl-i" data-en="Background &amp; problem, " data-zh="背景與問題、">背景與問題、</i><i class="sl-i" data-en="Core strategy, " data-zh="核心策略、">核心策略、</i><i class="sl-i" data-en="Objectives &amp; measurement framework" data-zh="策略目標與衡量架構">策略目標與衡量架構</i></span></span>
-          <span class="sl-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </article>
   </div>
